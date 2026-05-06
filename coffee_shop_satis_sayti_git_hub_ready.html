@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kofe Dükanı | Full Biznes Saytı</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    }
+
+    body{
+      background:#0b0b0b;
+      color:#fff;
+      overflow-x:hidden;
+    }
+
+    /* NAV */
+    nav{
+      position:fixed;
+      top:0;
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 30px;
+      background:rgba(0,0,0,0.6);
+      backdrop-filter:blur(12px);
+      z-index:1000;
+    }
+
+    nav h2{font-size:18px;}
+    nav a{
+      color:#fff;
+      margin-left:15px;
+      text-decoration:none;
+      opacity:0.7;
+      transition:0.3s;
+    }
+    nav a:hover{opacity:1;}
+
+    /* HERO */
+    header{
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      background:linear-gradient(rgba(0,0,0,0.65),rgba(0,0,0,0.65)),
+      url('https://images.unsplash.com/photo-1509042239860-f550ce710b93') center/cover;
+    }
+
+    header h1{
+      font-size:65px;
+      animation:fadeUp 1s ease;
+    }
+
+    header p{
+      margin-top:10px;
+      opacity:0.8;
+      animation:fadeUp 1.3s ease;
+    }
+
+    .btn{
+      margin-top:25px;
+      padding:12px 25px;
+      background:#c59d5f;
+      color:#000;
+      font-weight:bold;
+      border-radius:10px;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    .btn:hover{transform:scale(1.05);}
+
+    section{
+      padding:90px 20px;
+      text-align:center;
+    }
+
+    /* MENU */
+    .menu{
+      display:flex;
+      justify-content:center;
+      flex-wrap:wrap;
+      gap:20px;
+      margin-top:30px;
+    }
+
+    .card{
+      background:#151515;
+      padding:20px;
+      border-radius:15px;
+      width:220px;
+      transition:0.3s;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      background:#1f1f1f;
+    }
+
+    /* ORDER BOX */
+    .order-box{
+      background:#151515;
+      max-width:500px;
+      margin:40px auto;
+      padding:25px;
+      border-radius:15px;
+    }
+
+    input,select{
+      width:100%;
+      padding:12px;
+      margin:10px 0;
+      border:none;
+      border-radius:8px;
+      outline:none;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      background:#c59d5f;
+      border:none;
+      border-radius:8px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    button:hover{opacity:0.9;}
+
+    /* CONTACT */
+    .contact-box{
+      margin-top:20px;
+      font-size:18px;
+    }
+
+    footer{
+      background:#000;
+      text-align:center;
+      padding:30px;
+      opacity:0.7;
+    }
+
+    @keyframes fadeUp{
+      from{opacity:0; transform:translateY(30px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+  </style>
+</head>
+<body>
+
+<nav>
+  <h2>Kofe Dükanı</h2>
+  <div>
+    <a href="#menu">Menyu</a>
+    <a href="#order">Sifariş</a>
+    <a href="#about">Haqqımızda</a>
+    <a href="#contact">Əlaqə</a>
+  </div>
+</nav>
+
+<header>
+  <h1>Premium Kofe Dükanı</h1>
+  <p>Müştəriləri cəlb edən modern biznes sayt</p>
+  <a class="btn" href="#order">İndi sifariş et</a>
+</header>
+
+<section id="menu">
+  <h2>Menyu</h2>
+  <div class="menu">
+    <div class="card"><h3>Espresso</h3><p>3 AZN</p></div>
+    <div class="card"><h3>Kapuçino</h3><p>4 AZN</p></div>
+    <div class="card"><h3>Latte</h3><p>5 AZN</p></div>
+  </div>
+</section>
+
+<section id="order">
+  <h2>Sifariş ver</h2>
+
+  <div class="order-box">
+    <input type="text" id="name" placeholder="Adınız" />
+
+    <select id="product">
+      <option>Espresso - 3 AZN</option>
+      <option>Kapuçino - 4 AZN</option>
+      <option>Latte - 5 AZN</option>
+    </select>
+
+    <input type="text" id="phone" placeholder="Telefon nömrəsi" />
+
+    <button onclick="sendWhatsApp()">WhatsApp ilə sifariş et</button>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Haqqımızda</h2>
+  <p>Biz premium kofe təcrübəsi yaradırıq və müştərilərə sürətli xidmət təqdim edirik.</p>
+</section>
+
+<section id="contact">
+  <h2>Əlaqə</h2>
+  <div class="contact-box">
+    WhatsApp: +994 XX XXX XX XX <br>
+    Ünvan: Bakı, Azərbaycan
+  </div>
+</section>
+
+<footer>
+  © 2026 Kofe Dükanı | Full Biznes Saytı
+</footer>
+
+<script>
+function sendWhatsApp(){
+  let name=document.getElementById('name').value;
+  let product=document.getElementById('product').value;
+  let phone=document.getElementById('phone').value;
+
+  let msg=`Salam, mən ${name}. Mən ${product} sifariş etmək istəyirəm. Telefon: ${phone}`;
+
+  let url=`https://wa.me/994XXXXXXXX?text=`+encodeURIComponent(msg);
+
+  window.open(url,'_blank');
+}
+</script>
+
+</body>
+</html>
